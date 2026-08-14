@@ -1,0 +1,21 @@
+{
+  "name": "mward",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Network access control: a RADIUS server (MAC Authentication Bypass) with an admin panel",
+  "scripts": {
+    "setup": "bash setup.sh",
+    "start": "bash start.sh",
+    "update": "bash update.sh",
+    "migrate": "bash migrate.sh",
+    "uninstall": "bash uninstall.sh",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend/mward-frontend run dev",
+    "build": "npm --prefix frontend/mward-frontend run build-only",
+    "test": "npm --prefix backend test"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "license": "ISC"
+}

@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Configuration and production data - never committed
+.env
+.env.local
+.env.*.local
+data/
+
+# Backups and exports produced by the scripts (they contain data and secrets)
+mward-backup-*.sqlite
+mward-before-*.sqlite
+mward-export-*.tar.gz
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Local tool settings
+.claude/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# System files
+*.log
+.DS_Store
+Thumbs.db

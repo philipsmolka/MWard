@@ -1,0 +1,29 @@
+{
+  "name": "mward-backend",
+  "version": "1.0.0",
+  "description": "RADIUS server (MAB) with a MAC database in SQLite and a JWT-protected admin API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/run-tests.js",
+    "test:api": "node scripts/test-api.js",
+    "test:radius": "node scripts/test-radius-suite.js",
+    "radius:ping": "node scripts/test-radius.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "radius": "^1.1.4"
+  }
+}

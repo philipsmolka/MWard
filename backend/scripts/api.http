@@ -1,0 +1,132 @@
+### Manual endpoint calls.
+### VS Code: the "REST Client" extension (humao.rest-client) - click "Send Request" above a request.
+### JetBrains: supported natively.
+
+@baseUrl = http://localhost:3000
+@username = admin
+@password = change-to-your-password
+
+### Health (no authentication)
+GET {{baseUrl}}/api/health
+
+### Login - the token from the response goes into {{token}}
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+@token = {{login.response.body.token}}
+
+### Logged in administrator
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### MAC address list
+GET {{baseUrl}}/api/macs?limit=100&offset=0
+Authorization: Bearer {{token}}
+
+### List with filtering
+GET {{baseUrl}}/api/macs?search=AA:BB&enabled=true
+Authorization: Bearer {{token}}
+
+### Add a MAC address
+# @name createMac
+POST {{baseUrl}}/api/macs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "mac": "aabbccddeeff",
+  "category": "Printer",
+  "enabled": true
+}
+
+@macId = {{createMac.response.body.id}}
+
+### A single entry
+GET {{baseUrl}}/api/macs/{{macId}}
+Authorization: Bearer {{token}}
+
+### Update an entry (all fields optional)
+PATCH {{baseUrl}}/api/macs/{{macId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "category": "IP camera",
+  "enabled": false
+}
+
+### Delete by id
+DELETE {{baseUrl}}/api/macs/{{macId}}
+Authorization: Bearer {{token}}
+
+### Delete by MAC address
+DELETE {{baseUrl}}/api/macs/by-address/aabbccddeeff
+Authorization: Bearer {{token}}
+
+### Categories present in the database
+GET {{baseUrl}}/api/macs/categories
+Authorization: Bearer {{token}}
+
+### Which optional features are enabled
+GET {{baseUrl}}/api/settings
+Authorization: Bearer {{token}}
+
+### Switch list
+GET {{baseUrl}}/api/switches
+Authorization: Bearer {{token}}
+
+### Add a switch
+# @name createSwitch
+POST {{baseUrl}}/api/switches
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "SW-ServerRoom",
+  "description": "TP-Link TL-SG3428",
+  "portCount": 24,
+  "nasIp": "10.0.0.1"
+}
+
+@switchId = {{createSwitch.response.body.id}}
+
+### Switch with its ports
+GET {{baseUrl}}/api/switches/{{switchId}}
+Authorization: Bearer {{token}}
+
+### Label a port
+PUT {{baseUrl}}/api/switches/{{switchId}}/ports/3
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "label": "Wall socket 12/A - room 204"
+}
+
+### Authentication history
+GET {{baseUrl}}/api/logs?limit=50
+Authorization: Bearer {{token}}
+
+### History for one MAC
+GET {{baseUrl}}/api/logs?mac=aabbccddeeff
+Authorization: Bearer {{token}}
+
+### There is no password change endpoint - ADMIN_PASSWORD sets it on server start.
+### This request has to return 404 (a regression guarded in scripts/test-api.js as well).
+POST {{baseUrl}}/api/auth/change-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "{{password}}",
+  "newPassword": "newPasswordAtLeast10"
+}
+
+### Logout (clears the cookie)
+POST {{baseUrl}}/api/auth/logout
